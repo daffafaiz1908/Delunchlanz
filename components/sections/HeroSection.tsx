@@ -16,27 +16,27 @@ export default function HeroSection() {
           transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
           className="w-full h-full relative"
         >
-          <Image 
-            src="/images/hero-bg-2.jpg" 
-            alt="Nightlife Vibe" 
-            fill 
-            priority 
-            className="object-cover opacity-50" 
+          <Image
+            src="/images/hero-bg-2.jpg"
+            alt="Nightlife Vibe"
+            fill
+            priority
+            className="object-cover opacity-50"
           />
         </motion.div>
       </div>
 
       <div className="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center mt-12">
-        <motion.h1 
+        <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 text-white leading-tight"
         >
-          Where every night <br className="hidden md:block" /> becomes a story.
+          Create An Unforgettable Event With delunchlanz.Ent <br className="hidden md:block" /> Different Beats, One High
         </motion.h1>
 
-        <motion.p 
+        <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
@@ -45,13 +45,13 @@ export default function HeroSection() {
           Jakarta's premier event collective — bringing you the best in Top 40, EDM, R&B, Hip-Hop & more.
         </motion.p>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
         >
-          <Link 
-            href="#events" 
+          <Link
+            href="#events"
             className="group flex items-center justify-between bg-brand text-white font-semibold rounded-full pl-6 pr-2 py-2 hover:bg-brand-light transition-all duration-300 shadow-lg shadow-brand/20"
           >
             <span className="mr-4 text-lg">Explore Events</span>
@@ -65,16 +65,16 @@ export default function HeroSection() {
       {/* Slider Indicators (Static for now) */}
       <div className="absolute bottom-24 z-10 flex space-x-2">
         {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-          <div 
-            key={i} 
-            className={`h-1.5 rounded-full transition-all duration-300 ${i === 2 ? 'w-6 bg-brand' : 'w-1.5 bg-white/30'}`} 
+          <div
+            key={i}
+            className={`h-1.5 rounded-full transition-all duration-300 ${i === 2 ? 'w-6 bg-brand' : 'w-1.5 bg-white/30'}`}
           />
         ))}
       </div>
 
       {/* Marquee Banner */}
       <div className="absolute bottom-0 w-full bg-black border-t border-white/5 py-4 z-20 overflow-hidden flex whitespace-nowrap">
-        <motion.div 
+        <motion.div
           animate={{ x: [0, "-50%"] }}
           transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
           className="flex space-x-12 items-center w-max pl-12"
