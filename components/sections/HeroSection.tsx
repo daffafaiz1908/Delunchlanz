@@ -31,7 +31,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 text-white leading-tight"
+          className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 text-white leading-tight"
         >
           Create An Unforgettable Event With delunchlanz.Ent <br className="hidden md:block" /> Different Beats, One High
         </motion.h1>
