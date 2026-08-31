@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState, useActionState, useEffect } from "react";
+import Flatpickr from "react-flatpickr";
+import "flatpickr/dist/themes/dark.css";
 import Image from "next/image";
 import { Plus, Trash2 } from "lucide-react";
 import { createEvent, updateEvent } from "@/lib/actions/admin/events";
@@ -40,6 +42,9 @@ export default function EventForm({
   );
   const prevOk = useRef(false);
   const [planner, setPlanner] = useState<PlannerRow[]>([]);
+  const [eventDate, setEventDate] = useState<Date | null>(
+    event ? new Date(event.event_date) : null
+  );
 
   useEffect(() => {
     if (state.ok && !prevOk.current) {
@@ -117,15 +122,24 @@ export default function EventForm({
 
         <div>
           <label htmlFor="event_date" className="block text-sm font-medium text-gray-300 mb-1">
-            Tanggal & Jam Event
+            Tanggal & Jam Event (24 Jam)
           </label>
-          <input
-            id="event_date"
-            name="event_date"
-            type="datetime-local"
-            required
-            defaultValue={event ? toDatetimeLocal(event.event_date) : undefined}
+          <Flatpickr
+            data-enable-time
+            value={eventDate || ""}
+            onChange={([date]) => setEventDate(date)}
+            options={{
+              enableTime: true,
+              time_24hr: true,
+              dateFormat: "Y-m-d H:i",
+            }}
             className={inputClass}
+            placeholder="Pilih tanggal & jam"
+          />
+          <input
+            type="hidden"
+            name="event_date"
+            value={eventDate ? eventDate.toISOString() : ""}
           />
         </div>
 
