@@ -1,8 +1,8 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, MessageCircle, X } from "lucide-react";
+import { CheckCircle2, X } from "lucide-react";
 import { bookHosting, type HostingResult } from "@/lib/actions/registrations";
 
 const inputClass =
@@ -29,12 +29,6 @@ export default function HostingModal({
     async (_prev: HostingResult, fd: FormData) => bookHosting(fd),
     initialState
   );
-
-  useEffect(() => {
-    if (state.ok === true) {
-      window.open(state.waUrl, "_blank", "noreferrer");
-    }
-  }, [state]);
 
   const formatMinSpend = (value: number | null) =>
     value === null
@@ -64,26 +58,12 @@ export default function HostingModal({
           <div className="text-center py-6">
             <CheckCircle2 className="w-12 h-12 mx-auto text-green-400 mb-4" />
             <p className="font-semibold text-lg text-green-300">{state.message}</p>
-            <p className="text-sm text-gray-400 mt-2">
-              Lanjutkan ke WhatsApp untuk mengurus pembayaran DP / minimum spend.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 mt-6">
-              <a
-                href={state.waUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="flex-1 bg-brand text-white font-bold py-3 px-6 rounded-xl hover:bg-brand-light transition-colors flex items-center justify-center"
-              >
-                <MessageCircle className="w-5 h-5 mr-2" />
-                Chat Admin via WhatsApp
-              </a>
-              <button
-                onClick={onClose}
-                className="flex-1 bg-zinc-800 border border-white/10 text-white font-bold py-3 px-6 rounded-xl hover:bg-white/10 transition-colors"
-              >
-                Selesai
-              </button>
-            </div>
+            <button
+              onClick={onClose}
+              className="mt-6 bg-brand text-white font-bold py-3 px-6 rounded-xl hover:bg-brand-light transition-colors"
+            >
+              Tutup
+            </button>
           </div>
         ) : (
           <form action={formAction} className="space-y-4">
@@ -185,10 +165,6 @@ export default function HostingModal({
             >
               {pending ? "Memproses..." : "Book Meja"}
             </button>
-
-            <p className="text-xs text-gray-500 text-center">
-              Setelah booking, kamu akan diarahkan ke WhatsApp untuk pembayaran DP / minimum spend.
-            </p>
           </form>
         )}
       </motion.div>

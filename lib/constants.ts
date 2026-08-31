@@ -26,5 +26,5 @@ export function hostingMessage(
   tableName: string,
   fullName: string
 ): string {
-  return `Halo Delunchlanz Ent, saya sudah mengisi form Hosting untuk event ${eventName} (${tableName}) atas nama ${fullName}. Saya ingin mengurus pembayaran DP / minimum spend-nya. Terima kasih!`;
+  return `Halo Delunchlanz Ent, saya ingin RSVP tiket + hosting di event ${eventName} (${tableName}) a/n ${fullName}. Mohon info langkah selanjutnya ya!`;
 }

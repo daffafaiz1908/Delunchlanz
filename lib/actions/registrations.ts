@@ -1,6 +1,5 @@
 "use server";
 
-import { hostingMessage, waLink } from "@/lib/constants";
 import { createClient } from "@/lib/supabase/server";
 
 export type ActionResult = { ok: boolean; message: string };
@@ -100,7 +99,7 @@ export async function submitGuestlist(
 }
 
 export type HostingResult =
-  | { ok: true; waUrl: string; message: string }
+  | { ok: true; message: string }
   | { ok: false; reason: BookingError; message: string };
 
 export async function bookHosting(formData: FormData): Promise<HostingResult> {
@@ -171,13 +170,5 @@ export async function bookHosting(formData: FormData): Promise<HostingResult> {
     };
   }
 
-  const waUrl = waLink(
-    hostingMessage(
-      event.name,
-      result.table_name ?? "",
-      parsed.payload.full_name
-    )
-  );
-
-  return { ok: true, waUrl, message: "Booking meja berhasil!" };
+  return { ok: true, message: "Booking meja berhasil!" };
 }
