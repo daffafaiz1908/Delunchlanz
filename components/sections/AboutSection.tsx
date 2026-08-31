@@ -2,14 +2,11 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { defaultAbout, type AboutData } from "@/lib/site-content/defaults";
 
-export default function AboutSection() {
-  const pastEvents = [
-    { title: "UNO DANCE", image: "/images/pastevent1.jpeg" },
-    { title: "REDROOM", image: "/images/pastevent2.jpeg" },
-    { title: "AFTER HOURS", image: "/images/pastevent3.jpeg" },
-    { title: "NIGHT SHIFT", image: "/images/pastevent4.jpeg" }
-  ];
+export default function AboutSection({ content }: { content?: AboutData }) {
+  const data = content ?? defaultAbout;
+  const pastEvents = data.pastEvents.length > 0 ? data.pastEvents : defaultAbout.pastEvents;
 
   return (
     <section id="about" className="py-24 bg-zinc-950 relative border-t border-white/5">
@@ -22,16 +19,15 @@ export default function AboutSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Our Vision</h2>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">{data.heading}</h2>
             <div className="w-16 h-1 bg-brand mb-8"></div>
             
             <div className="space-y-6 text-gray-300 text-lg font-light leading-relaxed">
-              <p>
-                Founded in 2025 in the heart of Jakarta, <strong className="text-white">Delunchlanz Ent</strong> is more than just an event organizer. We are a collective of visionaries dedicated to shaping the nightlife culture across Indonesia.
-              </p>
-              <p>
-                We believe in the power of music to connect people, elevate energy, and create lasting memories. Our mission is to expand our unique experiences beyond Jakarta, bringing premium nightlife to every major city.
-              </p>
+              {data.paragraphs.map((paragraph, idx) => (
+                <p key={idx}>
+                  {paragraph}
+                </p>
+              ))}
             </div>
           </motion.div>
 
@@ -43,8 +39,8 @@ export default function AboutSection() {
             className="grid grid-cols-1 sm:grid-cols-2 gap-4"
           >
             <div className="col-span-1 sm:col-span-2 mb-2">
-              <h3 className="text-xl font-semibold mb-2">Past Events</h3>
-              <p className="text-sm text-gray-400">Our previous unforgettable experiences that define the Delunchlanz culture.</p>
+              <h3 className="text-xl font-semibold mb-2">{data.pastEventsHeading}</h3>
+              <p className="text-sm text-gray-400">{data.pastEventsIntro}</p>
             </div>
             
             {pastEvents.map((event, idx) => (

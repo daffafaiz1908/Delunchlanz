@@ -4,31 +4,11 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronRight, ChevronLeft } from "lucide-react";
 import Image from "next/image";
+import { defaultSounds, type SoundsData } from "@/lib/site-content/defaults";
 
-const slides = [
-  {
-    id: 1,
-    title: "Urban Grooves",
-    description: "Our passion lies in the smooth rhythms of R&B, the heavy beats of Hip-Hop, and the contagious energy of Top 40 hits.",
-  },
-  {
-    id: 2,
-    title: "Global Rhythms",
-    description: "Bringing the irresistible waves of Afrobeat and Amapiano directly to the dancefloor.",
-  },
-  {
-    id: 3,
-    title: "High Energy",
-    description: "Maximum intensity experiences driven by Miami Bass, Baile Funk, and Breakbeat.",
-  },
-  {
-    id: 4,
-    title: "Unforgettable Experience",
-    description: "High crowd energy, human connection, and a safe, premium nightlife culture.",
-  }
-];
-
-export default function SoundsSlider() {
+export default function SoundsSlider({ content }: { content?: SoundsData }) {
+  const data = content ?? defaultSounds;
+  const slides = data.slides.length > 0 ? data.slides : defaultSounds.slides;
   const [current, setCurrent] = useState(0);
 
   const nextSlide = () => setCurrent((prev) => (prev + 1) % slides.length);
@@ -39,16 +19,17 @@ export default function SoundsSlider() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Delunchlanz's Sound</h2>
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">{data.sectionTitle}</h2>
           <div className="w-24 h-1 bg-brand"></div>
         </div>
 
         <div className="relative h-100 bg-zinc-900 rounded-3xl overflow-hidden border border-white/10 flex flex-col justify-center">
           <div className="absolute inset-0 bg-linear-to-r from-black/80 to-transparent z-10" />
           <Image 
-            src="/images/slider-bg.jpg" 
+            src={data.bgImage} 
             alt="Club Lighting Background" 
             fill 
+            sizes="100vw"
             className="object-cover opacity-30 z-0" 
           />
 

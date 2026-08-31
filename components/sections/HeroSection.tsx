@@ -4,8 +4,12 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { defaultHero, type HeroData } from "@/lib/site-content/defaults";
 
-export default function HeroSection() {
+export default function HeroSection({ content }: { content?: HeroData }) {
+  const data = content ?? defaultHero;
+  const marqueeItems = data.marquee.length > 0 ? data.marquee : defaultHero.marquee;
+
   return (
     <section id="home" className="relative h-screen flex flex-col items-center justify-center overflow-hidden bg-black">
       {/* Background Image */}
@@ -17,10 +21,11 @@ export default function HeroSection() {
           className="w-full h-full relative"
         >
           <Image
-            src="/images/hero-bg-2.jpg"
+            src={data.bgImage}
             alt="Nightlife Vibe"
             fill
             priority
+            sizes="100vw"
             className="object-cover opacity-50"
           />
         </motion.div>
@@ -31,18 +36,18 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 text-white leading-tight"
+          className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 text-white leading-tight whitespace-pre-line"
         >
-          Create An Unforgettable Event With delunchlanz.Ent <br className="hidden md:block" /> Different Beats, One High
+          {data.headline}
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-lg md:text-xl text-gray-300 mb-10 font-light max-w-2xl"
+          className="text-lg md:text-xl text-gray-300 mb-10 font-light max-w-2xl whitespace-pre-line"
         >
-          Jakarta's premier event collective — bringing you the best in Top 40, EDM, R&B, Hip-Hop & more.
+          {data.subheadline}
         </motion.p>
 
         <motion.div
@@ -54,7 +59,7 @@ export default function HeroSection() {
             href="#events"
             className="group flex items-center justify-between bg-brand text-white font-semibold rounded-full pl-6 pr-2 py-2 hover:bg-brand-light transition-all duration-300 shadow-lg shadow-brand/20"
           >
-            <span className="mr-4 text-lg">Explore Events</span>
+            <span className="mr-4 text-lg">{data.ctaLabel}</span>
             <div className="bg-white text-brand rounded-full p-2 group-hover:rotate-45 transition-transform duration-300">
               <ArrowUpRight className="w-5 h-5" />
             </div>
@@ -81,14 +86,12 @@ export default function HeroSection() {
         >
           {[...Array(4)].map((_, i) => (
             <div key={i} className="flex space-x-12 items-center text-xs font-bold tracking-widest text-gray-400 uppercase">
-              <span>UNO DANCE</span>
-              <div className="w-1.5 h-1.5 rounded-full bg-brand"></div>
-              <span>REDROOM</span>
-              <div className="w-1.5 h-1.5 rounded-full bg-brand"></div>
-              <span>AFTER HOURS</span>
-              <div className="w-1.5 h-1.5 rounded-full bg-brand"></div>
-              <span>NIGHT SHIFT</span>
-              <div className="w-1.5 h-1.5 rounded-full bg-brand"></div>
+              {marqueeItems.map((item, itemIdx) => (
+                <span key={itemIdx} className="flex space-x-12 items-center">
+                  <span>{item}</span>
+                  <div className="w-1.5 h-1.5 rounded-full bg-brand"></div>
+                </span>
+              ))}
             </div>
           ))}
         </motion.div>

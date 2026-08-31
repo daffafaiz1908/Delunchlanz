@@ -3,29 +3,15 @@
 import { useState } from "react";
 import { MessageCircle, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { WHATSAPP_NUMBER } from "@/lib/constants";
+import { defaultChat, type ChatData } from "@/lib/site-content/defaults";
 
-export default function FloatingChatWidget() {
+export default function FloatingChatWidget({ content }: { content?: ChatData }) {
   const [isOpen, setIsOpen] = useState(false);
 
-  const waNumber = "6285887147063";
-  
-  const options = [
-    {
-      title: "RSVP Table",
-      text: "Hi Delunchlanz Ent, I want to RSVP a table",
-      icon: "🥂"
-    },
-    {
-      title: "Buy Tickets",
-      text: "Hi Delunchlanz Ent, I'd like to ask about tickets",
-      icon: "🎟️"
-    },
-    {
-      title: "General Inquiry",
-      text: "Hi Delunchlanz Ent, I have a question",
-      icon: "💬"
-    }
-  ];
+  const data = content ?? defaultChat;
+  const waNumber = data.whatsappNumber || WHATSAPP_NUMBER;
+  const options = data.options.length > 0 ? data.options : defaultChat.options;
 
   return (
     <div className="fixed bottom-6 right-6 z-50">

@@ -3,27 +3,11 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Minus } from "lucide-react";
+import { defaultFaqs, type FaqData } from "@/lib/site-content/defaults";
 
-const faqs = [
-  {
-    question: "Where are Delunchlanz events located?",
-    answer: "Currently, our main operations and events are based in Jakarta. However, we are actively expanding and planning to bring our signature nightlife experiences to other major cities across Indonesia very soon."
-  },
-  {
-    question: "How do I RSVP a table or buy a ticket?",
-    answer: "It's simple! Click on the 'Get Tickets' or 'RSVP Table' button on the event you want to attend. You will be redirected to our official WhatsApp admin with a pre-filled message. Our team will guide you through the payment and confirmation process."
-  },
-  {
-    question: "What is the dress code for the events?",
-    answer: "Dress to impress. We encourage stylish, fashionable, and urban attire. Strictly no sandals, no singlets, and no sportswear unless stated otherwise for a specific themed event. Venue security reserves the right to refuse entry."
-  },
-  {
-    question: "How can I collaborate with Delunchlanz Ent?",
-    answer: "We are always open to partnerships with brands, venues, artists, and DJs. You can reach out to us by clicking the 'Event Collaboration' link in the footer, or email us directly at delunchlanzent@gmail.com."
-  }
-];
-
-export default function FaqSection() {
+export default function FaqSection({ content }: { content?: FaqData }) {
+  const data = content ?? defaultFaqs;
+  const faqs = data.faqs.length > 0 ? data.faqs : defaultFaqs.faqs;
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -31,9 +15,9 @@ export default function FaqSection() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="mb-16 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Frequently Asked Questions</h2>
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">{data.heading}</h2>
           <div className="w-24 h-1 bg-brand mx-auto"></div>
-          <p className="mt-6 text-gray-400">Everything you need to know about Delunchlanz events.</p>
+          <p className="mt-6 text-gray-400">{data.subtitle}</p>
         </div>
 
         <div className="space-y-4">

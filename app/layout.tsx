@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Outfit, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-import FloatingChatWidget from "@/components/ui/FloatingChatWidget";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -27,12 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${outfit.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-black text-white selection:bg-white/30">
-        <Navbar />
-        <main className="grow">
-          {children}
-        </main>
-        <Footer />
-        <FloatingChatWidget />
+        {children}
       </body>
     </html>
   );

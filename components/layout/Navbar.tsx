@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { waLink } from "@/lib/constants";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -37,7 +38,7 @@ export default function Navbar() {
               <Link href="#gallery" className="text-gray-300 hover:text-brand-light px-3 py-2 rounded-md text-sm font-medium transition-colors">
                 Gallery
               </Link>
-              <a href="https://wa.me/6285887147063" target="_blank" rel="noreferrer" className="bg-brand text-white hover:bg-brand-light px-4 py-2 rounded-full text-sm font-bold transition-colors">
+              <a href={waLink("Halo Delunchlanz Ent, saya ingin bertanya.")} target="_blank" rel="noreferrer" className="bg-brand text-white hover:bg-brand-light px-4 py-2 rounded-full text-sm font-bold transition-colors">
                 Contact Us
               </a>
             </div>
@@ -70,7 +71,7 @@ export default function Navbar() {
             <Link href="#gallery" onClick={() => setIsOpen(false)} className="text-gray-300 hover:text-brand-light block px-3 py-2 rounded-md text-base font-medium">
               Gallery
             </Link>
-            <a href="https://wa.me/6285887147063" target="_blank" rel="noreferrer" className="w-full text-center mt-4 bg-brand text-white hover:bg-brand-light px-4 py-2 rounded-full text-base font-bold transition-colors block">
+            <a href={waLink("Halo Delunchlanz Ent, saya ingin bertanya.")} target="_blank" rel="noreferrer" className="w-full text-center mt-4 bg-brand text-white hover:bg-brand-light px-4 py-2 rounded-full text-base font-bold transition-colors block">
               Contact Us
             </a>
           </div>
