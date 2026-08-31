@@ -16,6 +16,7 @@ function formatDate(dateStr: string) {
     day: "numeric",
     month: "long",
     year: "numeric",
+    timeZone: "Asia/Jakarta",
   });
 }
 
@@ -137,6 +138,7 @@ export default async function EventDetailPage({
                   {new Date(typedEvent.event_date).toLocaleTimeString("en-GB", {
                     hour: "2-digit",
                     minute: "2-digit",
+                    timeZone: "Asia/Jakarta",
                   })}{" "}
                   - Late
                 </span>
