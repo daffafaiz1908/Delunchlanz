@@ -95,7 +95,7 @@ export default async function EventDetailPage({
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Left Column - Poster */}
-          <div className="relative aspect-3/4 rounded-2xl overflow-hidden bg-zinc-900 border border-white/10 sticky top-24 h-fit">
+          <div className="aspect-3/4 rounded-2xl overflow-hidden bg-zinc-900 border border-white/10 sticky top-24 h-fit">
             {typedEvent.poster_url ? (
               <Image
                 src={typedEvent.poster_url}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, MessageCircle, X } from "lucide-react";
 import { bookHosting, type HostingResult } from "@/lib/actions/registrations";
@@ -30,6 +30,12 @@ export default function HostingModal({
     initialState
   );
 
+  useEffect(() => {
+    if (state.ok === true) {
+      window.open(state.waUrl, "_blank", "noreferrer");
+    }
+  }, [state]);
+
   const formatMinSpend = (value: number | null) =>
     value === null
       ? ""
@@ -40,7 +46,7 @@ export default function HostingModal({
         }).format(value);
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-60 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/80" onClick={onClose} />
       <motion.div
         initial={{ opacity: 0, y: 20, scale: 0.96 }}
