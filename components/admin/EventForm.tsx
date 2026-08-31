@@ -28,7 +28,7 @@ export default function EventForm({
   onCancel,
 }: {
   event?: EventRow;
-  onDone: () => void;
+  onDone: (updated?: EventRow) => void;
   onCancel: () => void;
 }) {
   const eventId = event?.id;
@@ -44,7 +44,20 @@ export default function EventForm({
   useEffect(() => {
     if (state.ok && !prevOk.current) {
       prevOk.current = true;
-      onDone();
+      if (event) {
+        const data = new FormData(
+          document.getElementById("event-form") as HTMLFormElement
+        );
+        onDone({
+          ...event,
+          name: data.get("name") as string,
+          venue: data.get("venue") as string,
+          event_date: data.get("event_date") as string,
+          is_active: data.get("is_active") === "on",
+        });
+      } else {
+        onDone();
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.ok]);
@@ -72,7 +85,7 @@ export default function EventForm({
         {event ? "Edit Event" : "Buat Event Baru"}
       </h3>
 
-      <form action={formAction} className="space-y-4">
+      <form id="event-form" action={formAction} className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-1">

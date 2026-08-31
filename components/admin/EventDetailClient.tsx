@@ -40,6 +40,7 @@ export default function EventDetailClient({
 }) {
   const [tab, setTab] = useState<Tab>("info");
   const [editing, setEditing] = useState(false);
+  const [currentEvent, setCurrentEvent] = useState<EventRow>(event);
 
   const hosting = registrations.filter((r) => r.registration_type === "HOSTING").length;
   const guestlist = registrations.filter((r) => r.registration_type === "GUESTLIST").length;
@@ -59,24 +60,24 @@ export default function EventDetailClient({
             <Link href="/admin/events" className="hover:text-brand">
               Events & Venue
             </Link>{" "}
-            / {event.name}
+            / {currentEvent.name}
           </p>
-          <h1 className="text-3xl font-extrabold tracking-tight mt-1">{event.name}</h1>
+          <h1 className="text-3xl font-extrabold tracking-tight mt-1">{currentEvent.name}</h1>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-gray-400 text-sm mt-2">
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="w-4 h-4 text-brand" />
-              {formatDate(event.event_date)}
+              {formatDate(currentEvent.event_date)}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="w-4 h-4 text-brand" />
-              {event.venue}
+              {currentEvent.venue}
             </span>
             <span
               className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
-                event.is_active ? "bg-green-500/20 text-green-300" : "bg-zinc-700 text-gray-300"
+                currentEvent.is_active ? "bg-green-500/20 text-green-300" : "bg-zinc-700 text-gray-300"
               }`}
             >
-              {event.is_active ? "Active" : "Hidden"}
+              {currentEvent.is_active ? "Active" : "Hidden"}
             </span>
           </div>
         </div>
@@ -172,26 +173,29 @@ export default function EventDetailClient({
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 <div>
                   <dt className="text-gray-500">Nama</dt>
-                  <dd className="font-semibold mt-0.5">{event.name}</dd>
+                  <dd className="font-semibold mt-0.5">{currentEvent.name}</dd>
                 </div>
                 <div>
                   <dt className="text-gray-500">Slug</dt>
-                  <dd className="font-semibold mt-0.5">/{event.slug}</dd>
+                  <dd className="font-semibold mt-0.5">/{currentEvent.slug}</dd>
                 </div>
                 <div>
                   <dt className="text-gray-500">Venue</dt>
-                  <dd className="font-semibold mt-0.5">{event.venue}</dd>
+                  <dd className="font-semibold mt-0.5">{currentEvent.venue}</dd>
                 </div>
                 <div>
                   <dt className="text-gray-500">Tanggal Event</dt>
-                  <dd className="font-semibold mt-0.5">{formatDate(event.event_date)}</dd>
+                  <dd className="font-semibold mt-0.5">{formatDate(currentEvent.event_date)}</dd>
                 </div>
               </dl>
             </div>
           ) : (
             <EventForm
-              event={event}
-              onDone={() => setEditing(false)}
+              event={currentEvent}
+              onDone={(updated) => {
+                if (updated) setCurrentEvent(updated);
+                setEditing(false);
+              }}
               onCancel={() => setEditing(false)}
             />
           )}
